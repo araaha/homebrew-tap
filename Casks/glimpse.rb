@@ -2,10 +2,32 @@
 cask "glimpse" do
   artifact "completions/glimpse.nu", target: "#{HOMEBREW_PREFIX}/share/nushell/vendor/autoload/glimpse.nu"
 
+  version "0.2.0"
+
+  on_macos do
+    on_arm do
+      sha256 "e423761bb09c13f1394c83e4040172cd695ee36034168c96713b71a30f88f5ba"
+      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_darwin_arm64.tar.gz"
+    end
+    on_intel do
+      sha256 "76e31a64d75e0056a06c43feb2edb96c3d1b46991fcced41c51ddf58d021edc4"
+      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_darwin_amd64.tar.gz"
+    end
+  end
+  on_linux do
+    on_arm do
+      sha256 "871cee9fcbd2f7bde0ff41ab43952a8442a0e4c459fd7a17f079687c9b2a8189"
+      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_linux_arm64.tar.gz"
+    end
+    on_intel do
+      sha256 "7059f33cff4ef31be17b6103610dcf115a8f9a60d565d23cead942ad9925b6b5"
+      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_linux_amd64.tar.gz"
+    end
+  end
+
   name "glimpse"
   desc "A terminal pager for files and streams"
   homepage "https://github.com/araaha/glimpse"
-  version "0.1.0"
 
   livecheck do
     skip "Auto-generated on release."
@@ -17,33 +39,11 @@ cask "glimpse" do
   zsh_completion "completions/_glimpse"
   fish_completion "completions/glimpse.fish"
 
-  on_macos do
-    on_intel do
-      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_darwin_amd64.tar.gz"
-      sha256 "8428ad9ce9ee4180ccc66a2ad09a804a549f41f7cfae57ee4bf517a0d1829339"
-    end
-    on_arm do
-      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_darwin_arm64.tar.gz"
-      sha256 "fd535c2bb1a89cc146239eea81b26cd7c03135426715c310e1fddc904bd6c069"
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/glimpse"]
     end
   end
 
-  on_linux do
-    on_intel do
-      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_linux_amd64.tar.gz"
-      sha256 "7e8c217dee65de523885b46208bc18d7a988de41c0d6803a592e1c7252238a02"
-    end
-    on_arm do
-      url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_linux_arm64.tar.gz"
-      sha256 "6f3e157121031187e50ac0cbaa83f1065d5c6e73c193a6ef2a04b7919f33e70c"
-    end
-  end
-
-  postflight do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/glimpse"]
-    end
-  end
-
-  # No zap stanza required
+  zap :not_required
 end

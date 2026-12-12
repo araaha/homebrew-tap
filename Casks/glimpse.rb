@@ -2,25 +2,25 @@
 cask "glimpse" do
   artifact "completions/glimpse.nu", target: "#{HOMEBREW_PREFIX}/share/nushell/vendor/autoload/glimpse.nu"
 
-  version "0.2.0"
+  version "0.3.0"
 
   on_macos do
     on_arm do
-      sha256 "e423761bb09c13f1394c83e4040172cd695ee36034168c96713b71a30f88f5ba"
+      sha256 "5c1f26d55501f561ce6f76ca86c239a5b213b0ee1ea93c0dc38adc00b7ef11ea"
       url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "76e31a64d75e0056a06c43feb2edb96c3d1b46991fcced41c51ddf58d021edc4"
+      sha256 "86ce94397235a01c032b3d7132d77661f341088effe64b8eaf59153cdfbfa3bc"
       url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "871cee9fcbd2f7bde0ff41ab43952a8442a0e4c459fd7a17f079687c9b2a8189"
+      sha256 "ce533c3622c22e733384b0eef29afb8eb2a2dbd78691c89baa8e3881c36dfbee"
       url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "7059f33cff4ef31be17b6103610dcf115a8f9a60d565d23cead942ad9925b6b5"
+      sha256 "26e65bca5b3e173707f1f0c7e2d990057036732ffe5fa553b37330f1acb70517"
       url "https://github.com/araaha/glimpse/releases/download/v#{version}/glimpse_#{version}_linux_amd64.tar.gz"
     end
   end
